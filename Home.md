@@ -1,50 +1,67 @@
 # Home
-## Welcome to pits_n_giggles
+## Welcome to the Pits n' Giggles wiki!
 
-*pits_n_giggles* is an F1 telemetry dashboard designed for sim racing enthusiasts. It provides real-time telemetry data, allowing drivers to analyze performance, compare stats, and optimize their driving strategy.
+*Pits n' Giggles* is an F1 sim racing telemetry dashboard designed for sim racing enthusiasts. It provides real-time telemetry data, allowing drivers to analyze performance, compare stats, and optimize their driving strategy. It also supports saving session data so that it can be reviewed later.
 
 ---
 
 # Installation
-## Windows
-1. Download the latest release from [GitHub Releases](https://github.com/your-repo/releases).
-2. Extract the ZIP file.
-3. Run `run.bat` to start the app.
-
-## Linux
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/your-repo.git
-   cd pits_n_giggles
-   ```
-2. Install dependencies:
-   ```sh
-   pip install -r requirements.txt
-   ```
-3. Run the app:
-   ```sh
-   python app.py
-   ```
+This is covered in the readme of the github page.
 
 ---
 
 # Configuration
-*pits_n_giggles* uses an INI file for configuration. Edit the settings in `config.ini` to customize preferences.
+*Pits n' Giggles* uses an INI file for configuration. This config file is produced when the app is run for the first time.
+The app is designed to run out of the box, while allowing advanced control by editing the png_config.ini file
 
-Example `config.ini`:
-```ini
-[General]
-is24HourFormat = true
-relativeDelta = false
-```
+## UI/Frontend configuration
+The UI has a few customizable parameters that can be accessed via the settings menu by clicking the gear button on the top right.
+
+## Server/Backend configuration
+The *Pits n' Giggles* server can be configured by editing the above specified ini file.
+
+### INI File Sections and Keys
+
+#### `[Network]`
+- **telemetry_port**: The port on which telemetry data is received.
+- **server_port**: The port on which the app serves data.
+- **udp_custom_action_code**: Custom UDP action code for user-defined inputs.
+- **udp_tyre_delta_action_code**: UDP action code for tracking tyre delta values.
+
+#### `[Capture]`
+- **packet_capture_mode**: Defines packet capture mode (`disabled`, `enabled`).
+- **post_race_data_autosave**: Automatically saves data after the race if set to `True`.
+
+### `[Display]`
+- **refresh_interval**: Time interval (ms) for refreshing data.
+- **disable_browser_autoload**: If `True`, prevents automatic browser loading of the dashboard.
+
+#### `[Logging]`
+- **log_file**: Name of the log file where telemetry logs are stored.
+- **log_file_size**: Maximum size (in bytes) of the log file before rotation.
+
+#### `[Privacy]`
+- **process_car_setup**: If `False`, car setup data will not be processed.
+
+#### `[Forwarding]`
+- **target***: Targets to forward the UDP telemetry packets to. The target rule should be of the form <ip-addr>:<port><br/>
+Any number of targets can be defined, as long as they are prefixed by the keyword *target*
+
+#### `[Stream Overlay]`
+- **show_sample_data_at_start**: If `False`, disables sample data at startup. Enabling this is useful for setting up the overlays on OBS, as they dont appear blank/empty.
 
 ---
 
 # Features
-- Real-time telemetry updates
-- Customizable chart displays
-- OBS overlay integration
-- Configurable UI settings
+## Real-time telemetry updates
+### Time Trial Mode
+
+### Other Events Mode
+
+## Advanced Data Visualization
+
+## Save data viewer
+## OBS overlay integration
 
 ---
 
