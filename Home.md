@@ -132,10 +132,14 @@ To circumvent this, please use the forwarding feature of Pits n' Giggles, which 
 Now, Pits n' Giggles will only receive the data directly from the F1 game, and will forward the data to any other interested apps
 ![good-cfg](https://github.com/user-attachments/assets/178a5138-f8f7-4fb7-b9af-0c2a433043fd)
 
-
 **Q: Is this cheating in a racing league?**  
 A: Well if the league requires you to expose your car's data, I see no reason why you can't read that data and make smart decisions.
 All this tool does is read the game's telemetry data, present it in an organized way and perform some maths on it. Not everybody has the luxury
 of having a dedicated race engineer, and those without one should not be at a disadvantage.
+
+**Q: How can I support this app?**  
+A: I'm not really doing this for financial gain and I believe sim racing telemetry software, atleast at a basic level should be accessible to everyone.  
+If you really want to support, please feel free to open pull requests. If you're not a programmer, the documentation can always be updated  
+
 
 ---
