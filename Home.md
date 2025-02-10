@@ -8,6 +8,13 @@
 # Installation
 This is covered in the readme of the github page.
 
+# Setup in game
+Enable UDP telemetry in port 20777 (default port).  
+Broadcast is not recommended, but is an easy way to setup if you're running this app on another device  
+![image](https://github.com/user-attachments/assets/e57961af-71ce-4ecf-8e2c-760eb6bad925)
+
+The "Your Telemetry" field needs to be set to "Public" and "Show Player Names" to "Yes"
+
 ---
 
 # Configuration
@@ -54,60 +61,81 @@ Any number of targets can be defined, as long as they are prefixed by the keywor
 
 # Features
 ## Real-time telemetry updates
-### Time Trial Mode
 
-### Other Events Mode
+### Time Trial Mode
+**NOTE: The right side pane is only supported on F1 24 onwards. This is a new feature of F1 24
+![image](https://github.com/user-attachments/assets/fc4cd9d4-d20c-4684-af96-fc475e013836)
+
+### Race/FP/Quali - Main dashboard
+![image](https://github.com/user-attachments/assets/fbae3ca6-518b-49ce-8166-187fd23524a2)
 
 ## Advanced Data Visualization
 
+### Per driver charts
+These can be accessed by clicking on a driver's name
+![image](https://github.com/user-attachments/assets/cf2dfc07-26a8-4f90-a808-0874ffc0b821)
+![image](https://github.com/user-attachments/assets/fb9d27d3-83a9-4568-bacc-0a70362f9bb0)
+![image](https://github.com/user-attachments/assets/48d209a2-639b-430b-a41b-eed1449e1eed)
+
+### Overall Race Stats
+![image](https://github.com/user-attachments/assets/1e3033d4-160e-4e8d-ae65-609b8853bec5)
+
 ## Save data viewer
+![image](https://github.com/user-attachments/assets/624629ff-c09b-4526-92c9-c131067c9202)  
+Opening the png_save_data_viewer app opens a very small UI window  
+When a race's JSON file is opened, the dashboard should automatically open in your browser.
+
 ## OBS overlay integration
+![image](https://github.com/user-attachments/assets/20153730-27b4-4a73-8b93-14de5e8f59a0)  
+The following OBS overlay elements are available
+1. Lap time history (of previous 5 laps)
+1. Track/air temp, track limit warnings count, pit lane speed limit and speed trap record (F1 24 onwards)
+1. Weather forecast (5 samples)
+1. G-force circle
+1. Input telemetry - throttle, brake and steering
+1. Last lap pace comparison - between player, driver in front and driver behind
 
----
+To add this on your stream, add the following end-point as a browser source *http://localhost:5000/player-stream-overlay*  
+It is recommended to set the display size to 1920x1080
 
-# Usage
-After launching the app:
-1. Open the web UI at `http://localhost:5000`.
-2. Configure telemetry display settings.
-3. Analyze real-time stats and make adjustments.
-
----
-
-# Instructions
-### Setting up the telemetry dashboard:
-1. Start the app.
-2. Connect your sim racing game to send telemetry data.
-3. Customize the dashboard layout as needed.
-
----
-
-# OBS Integration
-To integrate with OBS:
-1. Add a **Browser Source** in OBS.
-2. Set the URL to `http://localhost:5000/overlay`.
-3. Adjust the size and position as needed.
-
----
-
-# Troubleshooting
-### App won't start?
-- Ensure Python is installed.
-- Check that all dependencies are installed.
-
-### No telemetry data?
-- Verify your sim racing game is sending data.
-- Check the network connection.
+I'd recommend adding multiple sources (one per overlay element) and naming them. Add these all into a nested source to allow easy on/off  
+Below is a screenshot of my OBS settings  
+![image](https://github.com/user-attachments/assets/60bd8fbc-3d9f-4afa-94ca-4c5a544831d5)
 
 ---
 
 # FAQ
 **Q: Does this work with all F1 games?**  
-A: It supports games that output telemetry in a compatible format.
+A: It supports F1 titles from F1 23 onward. Some features may only be supported on certain titles, since they rely on telemetry data points that have been only added later on. E.g. speed trap record per driver (this was added in F1 24)
 
-**Q: Can I customize the overlay?**  
+**Q: There's a bug, how do I report it?**  
+A: Please report bugs in the issues section of this github page. Please include the following
+1. Version number
+1. Detailed description explaining what is wrong, and if required, what is the right/expected behaviour
+1. Trigger: How to reproduce this bug
+1. Log file: The png.log file is generated in the same folder as the app. This is very helpful.
+1. (Optional): Post race save JSON file.
+
+
+**Q: I'm on console, how can I use Pits n' Giggles?**  
 A: Yes, the UI and charts are configurable through `config.ini`.
 
 **Q: Can I run this on a different device?**  
-A: Yes, you can access it over LAN using your local IP.
+A: Yes, you can access it over LAN using your local IP. In theory, it should also work over VPN like Hamachi/Radmin, as long as unicast mode is used
+
+**Q: How do I make Pits n' Giggles work when playing with my steering wheel?**  
+A: Many modern operating systems allow only one app to be listening on a specific UDP port. In this case, there are 2 apps that want to receive telemetry data  
+Below is what your PC would be trying to do. In this case, only the app that was launched first will receive  
+![bad-cfg](https://github.com/user-attachments/assets/747e3694-3d21-4325-8d10-b3a3122857f1)
+
+To circumvent this, please use the forwarding feature of Pits n' Giggles, which can be setup by editing the config ini file (refer to the configuration section in this wiki).
+Now, Pits n' Giggles will only receive the data directly from the F1 game, and will forward the data to any other interested apps
+![good-cfg](https://github.com/user-attachments/assets/178a5138-f8f7-4fb7-b9af-0c2a433043fd)
+
+
+**Q: Is this cheating in a racing league?**  
+A: Well if the league requires you to expose your car's data, I see no reason why you can't read that data and make smart decisions.
+All this tool does is read the game's telemetry data, present it in an organized way and perform some maths on it. Not everybody has the luxury
+of having a dedicated race engineer, and those without one should not be at a disadvantage.
 
 ---
