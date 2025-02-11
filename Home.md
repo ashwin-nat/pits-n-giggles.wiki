@@ -118,7 +118,7 @@ A: Please report bugs in the issues section of this github page. Please include 
 
 
 **Q: I'm on console, how can I use Pits n' Giggles?**  
-A: Yes, the UI and charts are configurable through `config.ini`.
+A: It should work, though I've not tested it. Enter the IP address of the device on which Pits n' Giggles is running as the "UDP IP Address" or enable "UDP Broadcast" in the F1 game settings menu on the console and all the data should go to the telemetry tool.
 
 **Q: Can I run this on a different device?**  
 A: Yes, you can access it over LAN using your local IP. In theory, it should also work over VPN like Hamachi/Radmin, as long as unicast mode is used
