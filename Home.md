@@ -13,6 +13,7 @@ Enable UDP telemetry in port 20777 (default port).
 Broadcast is not recommended, but is an easy way to setup if you're running this app on another device  
 ![image](https://github.com/user-attachments/assets/e57961af-71ce-4ecf-8e2c-760eb6bad925)
 
+The UDP format field can be left in the default value
 The "Your Telemetry" field needs to be set to "Public" and "Show Player Names" to "Yes"
 
 ---
