@@ -16,6 +16,7 @@ Broadcast is not recommended, but is an easy way to setup if you're running this
 The UDP format field can be left in the default value
 The "Your Telemetry" field needs to be set to "Public" and "Show Player Names" to "Yes"
 
+[Video Tutorial](https://www.youtube.com/watch?v=L4qX2E-wRFQ)
 ---
 
 # Configuration
